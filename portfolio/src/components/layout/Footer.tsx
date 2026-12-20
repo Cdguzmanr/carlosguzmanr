@@ -1,4 +1,3 @@
-"use client"
 import { articlesData } from "../../data/articlesData";
 import { FaRegClipboard } from "react-icons/fa";
 import { useState } from "react";

@@ -1,325 +1,284 @@
 @import "tailwindcss";
 
-/* Import Custom Fonts */
+/* -------------------------------------------------------------------------- */
+/* Custom Fonts                                                               */
+/* -------------------------------------------------------------------------- */
+
 @font-face {
-  font-family: BebasNeue;
-  src: url(../assets/fonts/BebasNeue-Regular.woff2) format('woff2');
+  font-family: "Bebas Neue";
+  src: url(../assets/fonts/BebasNeue-Regular.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: CaviarDreams;
-  src: url(../assets/fonts/CaviarDreams.woff2) format('woff2');
+  font-family: "Caviar Dreams";
+  src: url(../assets/fonts/CaviarDreams.woff2) format("woff2");
+  font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: CaviarDreams_Bold;
-  src: url(../assets/fonts/CaviarDreams_Bold.woff2) format('woff2');
+  font-family: "Caviar Dreams";
+  src: url(../assets/fonts/CaviarDreams_Bold.woff2) format("woff2");
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: CaviarDreams_Italic;
-  src: url(../assets/fonts/CaviarDreams_Italic.woff2) format('woff2');
+  font-family: "Caviar Dreams";
+  src: url(../assets/fonts/CaviarDreams_Italic.woff2) format("woff2");
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
-@theme {  
-  /* Custom Color Palette */
+@font-face {
+  font-family: "Caviar Dreams";
+  src: url(../assets/fonts/CaviarDreams_BoldItalic.woff2) format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Design Tokens                                                              */
+/* -------------------------------------------------------------------------- */
+
+@theme {
+  /* Brand */
   --color-primary1: #003F1C;
+  --color-primary1-deep: #072816;
+  --color-primary1-mid: #0D572D;
+  --color-primary1-soft: #E4EDE7;
   --color-primary2: #A1764B;
-  --color-primary2-dark: #885d32;
+  --color-primary2-dark: #885D32;
+  --color-primary2-light: #C69C72;
+  --color-primary2-soft: #F3ECE4;
+  --color-accent1: #053D7F;
+  --color-accent1-soft: #E6EDF6;
+
+  /* Surfaces */
+  --color-surface-canvas: #F5F2EC;
+  --color-surface-paper: #EFECE5;
+  --color-surface-sand: #E5DED6;
+  --color-surface-stone: #E7E6E2;
+  --color-surface-card: #FFFFFF;
+  --color-night: #151316;
+
+  /* Ink & Borders */
+  --color-ink-strong: #151316;
+  --color-ink: #32312D;
+  --color-ink-muted: #5A5750;
+  --color-ink-on-dark: #F2EDE6;
+  --color-ink-on-dark-muted: #CFC7BC;
+  --color-border-subtle: #DDD8CE;
+  --color-border-default: #C9C1B4;
+  --color-border-strong: #9E9485;
+
+  /* Legacy aliases (used by existing sections until Phases 3-5) */
   --color-neutral1: #E5DED6;
   --color-neutral2: #E7E6E2;
-  --color-accent1: #053D7F;
   --color-text1: #32312D;
   --color-text2: #151316;
 
-  /* Aditional Colors */
-  --color-night: #151316;
-
-  /* Adding a custom font family */
-  --font-bebas: 'BebasNeue', sans-serif;
-  --font-caviardreams: 'CaviarDreams', sans-serif;
-  --font-caviardreams-bold: 'CaviarDreams_Bold', sans-serif;
-  --font-caviardreams-italic: 'CaviarDreams_Italic', sans-serif;
+  /* Typography */
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-caviardreams: "Caviar Dreams", sans-serif;
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* -------------------------------------------------------------------------- */
+/* Base Styles                                                                */
+/* -------------------------------------------------------------------------- */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-
-/* ----------------------------------------- Standard Page Design ------------------------------------------------------------- */
-
-/* Utils */
 body {
-  background-color: var(--color-neutral2);
+  background-color: var(--color-surface-stone);
+  color: var(--color-ink);
+  font-family: var(--font-caviardreams);
 }
 
-
-.title {
-  font-family: 'BebasNeue', sans-serif;
-  text-transform: capitalize;
-}
-
-  /* On hover animation for buttons inside paragraphs (underline) with smooth transition */
-p button{
+/* On-hover underline for interactive text buttons inside paragraphs */
+p button {
   text-decoration: underline solid transparent;
-  text-underline-offset: 4px;  
-  transition: text-decoration-color 0.3s ease-in-out; 
-}
-p button:hover{
-  text-decoration-color: currentColor; 
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.25s ease-in-out;
 }
 
-/* ----------- Markdown formating ----------- */
+p button:hover {
+  text-decoration-color: currentColor;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Tonal Section Transitions                                                  */
+/* -------------------------------------------------------------------------- */
+
+.section-fade-night-to-sand {
+  background: linear-gradient(to bottom, var(--color-night) 0%, var(--color-surface-sand) 100%);
+}
+
+.section-fade-night-to-canvas {
+  background: linear-gradient(to bottom, var(--color-night) 0%, var(--color-surface-canvas) 100%);
+}
+
+.section-fade-sand-to-canvas {
+  background: linear-gradient(to bottom, var(--color-surface-sand) 0%, var(--color-surface-canvas) 100%);
+}
+
+.section-fade-canvas-to-paper {
+  background: linear-gradient(to bottom, var(--color-surface-canvas) 0%, var(--color-surface-paper) 100%);
+}
+
+.section-fade-canvas-to-sand {
+  background: linear-gradient(to bottom, var(--color-surface-canvas) 0%, var(--color-surface-sand) 100%);
+}
+
+.section-fade-canvas-to-stone {
+  background: linear-gradient(to bottom, var(--color-surface-canvas) 0%, var(--color-surface-stone) 100%);
+}
+
+.section-fade-paper-to-stone {
+  background: linear-gradient(to bottom, var(--color-surface-paper) 0%, var(--color-surface-stone) 100%);
+}
+
+.section-fade-stone-to-canvas {
+  background: linear-gradient(to bottom, var(--color-surface-stone) 0%, var(--color-surface-canvas) 100%);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Markdown Content                                                           */
+/* -------------------------------------------------------------------------- */
+
 .markdown {
-  color: var(--color-text1);
-  line-height: 1.6;
+  color: var(--color-ink);
+  font-family: var(--font-caviardreams);
+  line-height: 1.7;
+}
 
-  > p {
-    margin-bottom: 1em;
-  }
+.markdown p {
+  margin-bottom: 1em;
+}
 
-  > h1 {
-  font-size: xx-large;
-  font-weight: bold;
-  line-height: 1.35;
+.markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4 {
+  font-family: var(--font-bebas);
   color: var(--color-primary1);
-  margin-bottom: 0.5em;
-  }
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  margin-top: 1.25em;
+  margin-bottom: 0.45em;
+}
 
-  > h2 {
-  font-size: x-large;
-  font-weight: bold;
-  line-height: 1.35;
+.markdown h1:first-child,
+.markdown h2:first-child,
+.markdown h3:first-child {
+  margin-top: 0;
+}
+
+.markdown h1 {
+  font-size: 2rem;
+}
+
+.markdown h2 {
+  font-size: 1.625rem;
+}
+
+.markdown h3 {
+  font-size: 1.35rem;
+}
+
+.markdown strong {
+  font-weight: 700;
+  color: var(--color-ink-strong);
+}
+
+.markdown em {
+  font-style: italic;
+}
+
+.markdown a {
+  color: var(--color-primary2-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.markdown a:hover {
   color: var(--color-primary1);
-  margin-bottom: 0.5em;
-  }
+}
 
-  > h3 {
-  font-size: large;
-  font-weight: bold;
-  line-height: 1.35;
+.markdown ol {
+  margin-bottom: 1em;
+  padding-left: 1.5rem;
+  list-style-type: decimal;
+}
+
+.markdown ul {
+  margin-bottom: 1em;
+  padding-left: 1.5rem;
+  list-style-type: disc;
+}
+
+.markdown ol > li,
+.markdown ul > li {
+  margin-bottom: 0.5em;
+  padding-left: 0.25rem;
+}
+
+.markdown blockquote {
+  border-left: 4px solid var(--color-primary2);
+  padding-left: 1rem;
+  margin: 1.25em 0;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.markdown code {
+  background-color: var(--color-surface-paper);
   color: var(--color-primary1);
-  margin-bottom: 0.5em;
-  }
-
-  > ol {
-    margin-bottom: 1em;
-
-    > li {
-      margin-left: 1em;
-      margin-bottom: 1em;
-      list-style-type: disc;
-    }
-  }
-
-  > ul {
-    margin-bottom: 1em;
-
-    > li {
-      margin-left: 1em;
-      margin-bottom: 1em;
-      list-style-type: disc;
-    }
-  }
-
-
-
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.9em;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Temporary Legacy Hooks (removed in Phases 3-4)                             */
+/* -------------------------------------------------------------------------- */
 
-.selected-item {
-  /* background-color: #2274A5 !important;  */
-  color: white !important;
-}
-
-.outlined-text {
-  filter: drop-shadow(1px 1px black) drop-shadow(-1px -1px black) drop-shadow(1px -1px black) drop-shadow(-1px 1px black);
-  color: #F9F6EE;
-}
-
-.bg-dots {
-  background-image: radial-gradient(rgba(0, 0, 0, 0.1) 2px, transparent 2px);
-  background-size: 20px 20px;
-}
-
-/* Premium Card Shining Animation */
+/* Kept without glare animation until Skills.tsx switches to bg-primary1 in Phase 4 */
 .premium-card {
-  background-color: var(--color-primary1); 
-  transition: 0.5s;
-  position: relative;
-  overflow: hidden;
+  background-color: var(--color-primary1);
 }
 
-/* Pseudo elements for the shining effect */
-.premium-card:before,
-.premium-card:after {
-  content: "";
-  position: absolute;
-  height: 200%; /* Increase height to span the full card */
-  background-color: aliceblue;
-  opacity: 0.3;
-  animation: glider 4.5s infinite linear;  /* Slower animation duration */
-  pointer-events: none;
-  z-index: 2; /* Make sure the line is on top of the card content */
-}
-
-/* Slightly different width and opacity for variation */
-.premium-card:before {
-  width: 0.6em;
-  animation-delay: 0.05s;
-}
-
-.premium-card:after {
-  width: 0.4em;
-  opacity: 0.2;
-}
-
-/* Glider keyframes animation: line moves from top-left to bottom-right */
-@keyframes glider {
-  0% {
-    transform: translate(-100%, -100%) rotate(45deg);
-  }
-  100% {
-    transform: translate(100%, 100%) rotate(45deg);
-  }
-}
-
-/* Optional: Hide the glider animation on hover */
-/* .premium-card:hover:before,
-.premium-card:hover:after {
-  visibility: hidden;
-} */
-
-.slick-prev:before,
-    .slick-next:before {
-        color: black !important;
-    }
-
-
-
-/* -------------------------------------- Embla Carousel Styles ------------------------------------------------------------- */
+/* Minimal layout hooks kept until NewProjectsCarousel.tsx is replaced in Phase 3 */
 .embla {
   max-width: 48rem;
   margin: auto;
-  --slide-height: 19rem;
   --slide-spacing: 1rem;
   --slide-size: 100%;
 }
+
 .embla__viewport {
   overflow: hidden;
 }
+
 .embla__container {
   display: flex;
   touch-action: pan-y pinch-zoom;
   margin-left: calc(var(--slide-spacing) * -1);
 }
+
 .embla__slide {
   transform: translate3d(0, 0, 0);
   flex: 0 0 var(--slide-size);
   min-width: 0;
   padding-left: var(--slide-spacing);
-}
-.embla__slide__number {
-  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-  border-radius: 1.8rem;
-  font-size: 4rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: var(--slide-height);
-  user-select: none;
-}
-.embla__controls {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  justify-content: space-between;
-  gap: 1.2rem;
-  margin-top: 1.8rem;
-}
-.embla__buttons {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.6rem;
-  align-items: center;
-}
-.embla__button {
-  -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
-  -webkit-appearance: none;
-  appearance: none;
-  background-color: transparent;
-  touch-action: manipulation;
-  display: inline-flex;
-  text-decoration: none;
-  cursor: pointer;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-  width: 3.6rem;
-  height: 3.6rem;
-  z-index: 1;
-  border-radius: 50%;
-  color: var(--text-body);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.embla__button:disabled {
-  color: var(--detail-high-contrast);
-}
-.embla__button__svg {
-  width: 35%;
-  height: 35%;
-}
-.embla__dots {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  align-items: center;
-  margin-right: calc((2.6rem - 1.4rem) / 2 * -1);
-}
-.embla__dot {
-  -webkit-tap-highlight-color: rgba(var(--text-high-contrast-rgb-value), 0.5);
-  -webkit-appearance: none;
-  appearance: none;
-  background-color: transparent;
-  touch-action: manipulation;
-  display: inline-flex;
-  text-decoration: none;
-  cursor: pointer;
-  border: 0;
-  padding: 0;
-  margin: 0;
-  width: 2.6rem;
-  height: 2.6rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-}
-.embla__dot:after {
-  box-shadow: inset 0 0 0 0.2rem var(--detail-medium-contrast);
-  width: 1.4rem;
-  height: 1.4rem;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  content: '';
-}
-.embla__dot--selected:after {
-  box-shadow: inset 0 0 0 0.2rem var(--text-body);
 }

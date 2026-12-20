@@ -1,19 +1,32 @@
-// import React from 'react'
+import React from "react";
 
-const CategoryButton = ({ label, isSelected, onClick }: any) => {
+export interface CategoryButtonProps {
+  label: string;
+  isSelected: boolean;
+  onClick: () => void;
+  className?: string;
+}
+
+const CategoryButton: React.FC<CategoryButtonProps> = ({
+  label,
+  isSelected,
+  onClick,
+  className = "",
+}) => {
   return (
     <button
+      type="button"
       onClick={onClick}
-      className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 border ${
+      aria-pressed={isSelected}
+      className={`px-4 py-2 rounded-full text-sm font-medium transition-colors duration-200 border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-canvas ${
         isSelected
-          ? "bg-primary1 text-neutral1 border-primary1"
-          : "bg-white text-text1 border-neutral2 hover:border-primary2 hover:text-primary2"
-      }`}
+          ? "bg-primary1 text-ink-on-dark border-primary1"
+          : "bg-surface-card text-ink border-border-subtle hover:border-primary2 hover:text-primary2-dark"
+      } ${className}`}
     >
       {label}
     </button>
-  )
-}
+  );
+};
 
-export default CategoryButton
-
+export default CategoryButton;
