@@ -10,32 +10,32 @@ Tier 1: Small/simple projects. Not important. Incomplete
 import { type Project } from '../types/IProject'; // Import the interface
 
 // Import images
-import UnoHome from '../assets/images/projects/UnoHome.png';
-import TheHobbyHubHome from '../assets/images/projects/TheHobbyHubHome.png';
-import DVDCentral3 from '../assets/images/projects/DVDCentral3.jpg';
-import Criptografia from '../assets/images/projects/Criptografia.jpg';
-import SpaceFighters from '../assets/images/projects/SpaceFighters.jpg';
-import GroceryListDemo from '../assets/images/projects/GroceryListDemo.jpg';
-import GalleryAppDemo from '../assets/images/projects/GalleryAppDemo.jpg';
-import OCEPIContact1 from '../assets/images/projects/OCEPI-Contact1.png';
-import ICACHome from '../assets/images/projects/ICACHome.jpeg';
-import ICACMeetingTimes from '../assets/images/projects/ICACMeetingTimes.jpg';
-import NCJTCHome from '../assets/images/projects/NCJTCHome.jpeg';
-import NCJTCPayments01 from '../assets/images/projects/NCJTCPayments01.png';
-import NCJTCPayments02 from '../assets/images/projects/NCJTCPayments02.png';
-import Portfolio1to3 from '../assets/images/projects/Portfolio1to3.png';
-import PortfolioV1 from '../assets/images/projects/Portfoliov1.png';
-import PortfolioV2 from '../assets/images/projects/Portfoliov2.png';
-import PortfolioV3 from '../assets/images/projects/Portfoliov3.png';
-import CampusCoin1 from '../assets/images/projects/CampusCoin-NewSignUpScreen.png';
-import CampusCoin2 from '../assets/images/projects/CampusCoin-Dashboard.png';
-import CampusCoin3 from '../assets/images/projects/CampusCoin-CampusNavigator.png';
-import CampusCoin4 from '../assets/images/projects/CampusCoin-ManageFinances.png';
-import CampusCoin5 from '../assets/images/projects/CampusCoin-Settings.png';
-import TaleTailor1 from '../assets/images/projects/TaleTailor-Home.png';
-import TaleTailor2 from '../assets/images/projects/TaleTailor-ChooseYourTale.png';
-import TaleTailor3 from '../assets/images/projects/TaleTailor-Storyline1.png';
-// import GDGHero from '../assets/images/projects/GDGHero.png';
+import UnoHome from '../assets/images/projects/UnoHome.webp';
+import TheHobbyHubHome from '../assets/images/projects/TheHobbyHubHome.webp';
+import DVDCentral3 from '../assets/images/projects/DVDCentral3.webp';
+import Criptografia from '../assets/images/projects/Criptografia.webp';
+import SpaceFighters from '../assets/images/projects/SpaceFighters.webp';
+import GroceryListDemo from '../assets/images/projects/GroceryListDemo.webp';
+import GalleryAppDemo from '../assets/images/projects/GalleryAppDemo.webp';
+import OCEPIContact1 from '../assets/images/projects/OCEPI-Contact1.webp';
+import ICACHome from '../assets/images/projects/ICACHome.webp';
+import ICACMeetingTimes from '../assets/images/projects/ICACMeetingTimes.webp';
+import NCJTCHome from '../assets/images/projects/NCJTCHome.webp';
+import NCJTCPayments01 from '../assets/images/projects/NCJTCPayments01.webp';
+import NCJTCPayments02 from '../assets/images/projects/NCJTCPayments02.webp';
+import Portfolio1to3 from '../assets/images/projects/Portfolio1to3.webp';
+import PortfolioV1 from '../assets/images/projects/Portfoliov1.webp';
+import PortfolioV2 from '../assets/images/projects/Portfoliov2.webp';
+import PortfolioV3 from '../assets/images/projects/Portfoliov3.webp';
+import CampusCoin1 from '../assets/images/projects/CampusCoin-NewSignUpScreen.webp';
+import CampusCoin2 from '../assets/images/projects/CampusCoin-Dashboard.webp';
+import CampusCoin3 from '../assets/images/projects/CampusCoin-CampusNavigator.webp';
+import CampusCoin4 from '../assets/images/projects/CampusCoin-ManageFinances.webp';
+import CampusCoin5 from '../assets/images/projects/CampusCoin-Settings.webp';
+import TaleTailor1 from '../assets/images/projects/TaleTailor-Home.webp';
+import TaleTailor2 from '../assets/images/projects/TaleTailor-ChooseYourTale.webp';
+import TaleTailor3 from '../assets/images/projects/TaleTailor-Storyline1.webp';
+// import GDGHero from '../assets/images/projects/GDGHero.webp';
 
 
 

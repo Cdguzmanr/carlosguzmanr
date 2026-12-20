@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import Resume from '../../assets/files/Carlos Guzman - Software Engineer 2026.pdf';
+import { Resume } from '../../data/constants';
 import { AiFillLinkedin, AiFillGithub } from "react-icons/ai";
 import { useCategoryFilterNav } from '../../hooks/useCategoryFilterNav';
 
