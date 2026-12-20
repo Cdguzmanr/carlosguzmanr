@@ -15,7 +15,7 @@ const HoverLink: React.FC<HoverLinkProps> = ({
   return (
     <Link
       target={target}
-      className={`group font-caviardreams ${className}`}
+      className={`group ${className}`}
       rel="noopener noreferrer"
       {...rest}
     >
