@@ -57,11 +57,10 @@ const Navbar = () => {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 w-full h-16 text-ink-on-dark transition-[background-color,box-shadow] duration-300 ${
-          scrolled && !isOpen
+        className={`sticky top-0 z-50 w-full h-16 text-ink-on-dark transition-[background-color,box-shadow] duration-300 ${scrolled && !isOpen
             ? "bg-primary1/95 backdrop-blur-md shadow-md border-b border-ink-on-dark/10"
             : "bg-primary1"
-        }`}
+          }`}
       >
         <nav
           aria-label="Primary navigation"
@@ -80,7 +79,7 @@ const Navbar = () => {
             </div>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8 font-medium text-lg">
+            <div className="hidden md:flex items-center space-x-8 font-caviardreams font-medium text-lg">
               {navItems.map((item) => {
                 const isActive = location.pathname === item.href;
                 return (
@@ -108,19 +107,16 @@ const Navbar = () => {
               >
                 <div className="w-7 h-5 relative" aria-hidden="true">
                   <span
-                    className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${
-                      isOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
-                    }`}
+                    className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${isOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
+                      }`}
                   />
                   <span
-                    className={`absolute left-0 top-1/2 -translate-y-1/2 block h-0.5 w-full bg-current transition-opacity duration-200 ${
-                      isOpen ? "opacity-0" : "opacity-100"
-                    }`}
+                    className={`absolute left-0 top-1/2 -translate-y-1/2 block h-0.5 w-full bg-current transition-opacity duration-200 ${isOpen ? "opacity-0" : "opacity-100"
+                      }`}
                   />
                   <span
-                    className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${
-                      isOpen ? "bottom-1/2 translate-y-1/2 -rotate-45" : "bottom-0"
-                    }`}
+                    className={`absolute left-0 block h-0.5 w-full bg-current transition-all duration-300 ${isOpen ? "bottom-1/2 translate-y-1/2 -rotate-45" : "bottom-0"
+                      }`}
                   />
                 </div>
               </button>
@@ -134,9 +130,8 @@ const Navbar = () => {
       <div
         id="mobile-navigation-menu"
         aria-hidden={!isOpen}
-        className={`fixed inset-0 pt-16 bg-linear-to-b from-primary1 to-night z-40 flex flex-col justify-center items-center transition-all duration-300 ease-in-out md:hidden ${
-          isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
-        }`}
+        className={`fixed inset-0 pt-16 bg-linear-to-b from-primary1 to-night z-40 flex flex-col justify-center items-center transition-all duration-300 ease-in-out md:hidden ${isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+          }`}
       >
         <div className="flex flex-col items-center gap-8 mb-12">
           {navItems.map((item) => {
@@ -148,11 +143,10 @@ const Navbar = () => {
                 onClick={closeMenu}
                 tabIndex={isOpen ? 0 : -1}
                 aria-current={isActive ? "page" : undefined}
-                className={`font-bebas text-5xl tracking-wider transition-colors ${
-                  isActive
+                className={`font-bebas text-5xl tracking-wider transition-colors ${isActive
                     ? "text-primary2-light"
                     : "text-ink-on-dark hover:text-primary2-light"
-                }`}
+                  }`}
               >
                 {item.label}
               </Link>

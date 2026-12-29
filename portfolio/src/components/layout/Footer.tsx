@@ -60,7 +60,7 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="bg-linear-to-b from-primary2 to-primary2-dark py-10 md:py-12 text-ink-on-dark"
+      className="bg-linear-to-b from-primary2 to-primary2-dark py-10 md:py-12 text-ink-on-dark font-caviardreams"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
