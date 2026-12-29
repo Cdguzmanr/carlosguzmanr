@@ -43,7 +43,7 @@ const MediaFrame: React.FC<MediaFrameProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-surface-paper ${aspectClasses[aspect]} ${
+      className={`relative w-full overflow-hidden bg-surface-card ${aspectClasses[aspect]} ${
         rounded ? "rounded-xl" : ""
       } ${className}`}
     >

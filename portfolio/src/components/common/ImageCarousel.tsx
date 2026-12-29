@@ -31,7 +31,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
   return (
     <div className="relative w-full mx-auto group">
       <div
-        className="overflow-hidden rounded-xl shadow-md border border-border-subtle bg-surface-paper"
+        className="overflow-hidden rounded-xl shadow-md border border-border-subtle bg-surface-card"
         ref={emblaRef}
       >
         <div className="flex touch-pan-y items-center">
@@ -44,7 +44,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
                 fit="contain"
                 rounded={false}
                 loading={index === 0 ? "eager" : "lazy"}
-                className="bg-surface-paper"
+                className="bg-surface-card"
               />
             </div>
           ))}
@@ -56,7 +56,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
           <button
             type="button"
             onClick={scrollPrev}
-            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface-card/90 hover:bg-surface-card text-primary1 shadow-md backdrop-blur-sm transition-opacity duration-200 cursor-pointer opacity-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
+            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface-card/95 hover:bg-surface-card border border-border-subtle text-primary1 shadow-md backdrop-blur-sm transition-opacity duration-200 cursor-pointer opacity-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
             aria-label="Previous slide"
           >
             <FaChevronLeft className="w-4 h-4" aria-hidden="true" />
@@ -65,7 +65,7 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
           <button
             type="button"
             onClick={scrollNext}
-            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface-card/90 hover:bg-surface-card text-primary1 shadow-md backdrop-blur-sm transition-opacity duration-200 cursor-pointer opacity-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
+            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-surface-card/95 hover:bg-surface-card border border-border-subtle text-primary1 shadow-md backdrop-blur-sm transition-opacity duration-200 cursor-pointer opacity-90 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 [@media(hover:hover)]:group-focus-within:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
             aria-label="Next slide"
           >
             <FaChevronRight className="w-4 h-4" aria-hidden="true" />

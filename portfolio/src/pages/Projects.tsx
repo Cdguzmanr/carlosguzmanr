@@ -51,12 +51,12 @@ const ProjectsPage: React.FC = () => {
   return (
     <section className="pt-10 pb-16 bg-surface-stone min-h-screen">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-4xl md:text-5xl font-bebas text-center text-primary1 tracking-wide mb-8">
+        <h1 data-reveal="left" className="text-4xl md:text-5xl font-bebas text-center text-primary1 tracking-wide mb-8">
           My Projects
         </h1>
 
         {/* Controls */}
-        <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-6 mb-10">
+        <div data-reveal="up" className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-6 mb-10">
           {/* Category Filters */}
           <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
             <CategoryButton
@@ -91,20 +91,37 @@ const ProjectsPage: React.FC = () => {
         </div>
 
         {/* Grid */}
-        <motion.div
-          layout
+        <div
+          data-reveal-ignore
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
           <AnimatePresence mode="popLayout">
             {filteredProjects.length > 0 ? (
-              filteredProjects.map((project) => (
+              filteredProjects.map((project, index) => (
                 <motion.div
                   key={project.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.2 }}
+                  layout="position"
+                  initial={{ opacity: 0, y: 36, scale: 0.96 }}
+                  whileInView={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: {
+                      duration: 0.6,
+                      ease: [0.22, 1, 0.36, 1],
+                      delay: (index % 3) * 0.08,
+                    },
+                  }}
+                  viewport={{ once: true, amount: "some" }}
+                  exit={{
+                    opacity: 0,
+                    scale: 0.95,
+                    y: -10,
+                    transition: { duration: 0.2, ease: "easeIn" },
+                  }}
+                  transition={{
+                    layout: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
+                  }}
                   className="h-full"
                 >
                   <ProjectCard project={project} />
@@ -112,8 +129,11 @@ const ProjectsPage: React.FC = () => {
               ))
             ) : (
               <motion.div
+                key="empty-state"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
                 className="col-span-full text-center py-20 text-ink"
               >
                 <p className="text-xl mb-4">No projects found matching your criteria.</p>
@@ -127,7 +147,7 @@ const ProjectsPage: React.FC = () => {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

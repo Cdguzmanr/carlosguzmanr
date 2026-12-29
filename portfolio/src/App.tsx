@@ -1,21 +1,24 @@
 // src/App.tsx
-import { BrowserRouter} from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { BrowserRouter } from 'react-router-dom';
 import AnimatedRoutes from './components/common/AnimatedRoutes';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
-
-
-// ---------------------------------------------
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 function App() {
-    return (
-        <BrowserRouter>
-            <Navbar/>
+    useScrollReveal();
 
-            <AnimatedRoutes />
-            
-            <Footer/>
-        </BrowserRouter>
+    return (
+        <MotionConfig reducedMotion="user">
+            <BrowserRouter>
+                <Navbar />
+
+                <AnimatedRoutes />
+
+                <Footer />
+            </BrowserRouter>
+        </MotionConfig>
     );
 }
 

@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { AiFillLinkedin, AiFillGithub } from "react-icons/ai";
 import { navItems, socialLinks, Resume, type SocialLink } from "../../data/constants";
 import HoverLink from "../common/HoverLink";
+import ScrollProgressBar from "../ui/ScrollProgressBar";
 
 const socialIconMap: Record<SocialLink["id"], React.ReactNode> = {
   linkedin: <AiFillLinkedin aria-hidden="true" />,
@@ -126,6 +127,7 @@ const Navbar = () => {
             </div>
           </div>
         </nav>
+        <ScrollProgressBar />
       </header>
 
       {/* Mobile Overlay (sibling outside <header> so backdrop-blur cannot trap position: fixed) */}
@@ -167,7 +169,10 @@ const Navbar = () => {
             className="group font-bebas text-2xl text-ink-on-dark tracking-widest"
           >
             DOWNLOAD RESUME
-            <span className="w-1/3 group-hover:w-full transition-all duration-300 h-0.5 bg-primary2 block mt-1 mx-auto" />
+            <span
+              aria-hidden="true"
+              className="w-full h-0.5 bg-primary2 block mt-1 origin-center scale-x-[0.33] group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-300"
+            />
           </a>
 
           <div className="flex gap-8 text-4xl text-ink-on-dark">

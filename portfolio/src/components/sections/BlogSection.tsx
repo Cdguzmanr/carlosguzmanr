@@ -22,26 +22,48 @@ const BlogSection: React.FC = () => {
   const sectionRefs = useRef<Map<number, HTMLElement>>(new Map());
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 150;
+    if (visibleBlogs.length === 0) return;
 
-      for (const blog of visibleBlogs) {
-        const element = sectionRefs.current.get(blog.id);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveBlogId(blog.id);
-            break;
+    const elementToId = new Map<Element, number>();
+    const intersectingIds = new Set<number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = elementToId.get(entry.target);
+          if (id === undefined) continue;
+
+          if (entry.isIntersecting) {
+            intersectingIds.add(id);
+          } else {
+            intersectingIds.delete(id);
           }
         }
-      }
-    };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+        const firstVisible = visibleBlogs.find((blog) => intersectingIds.has(blog.id));
+        if (firstVisible) {
+          setActiveBlogId(firstVisible.id);
+        }
+      },
+      {
+        rootMargin: "-96px 0px -55% 0px",
+        threshold: 0,
+      }
+    );
+
+    visibleBlogs.forEach((blog) => {
+      const element = sectionRefs.current.get(blog.id);
+      if (element) {
+        elementToId.set(element, blog.id);
+        observer.observe(element);
+      }
+    });
+
+    return () => observer.disconnect();
   }, [visibleBlogs]);
 
   const scrollToBlog = (id: number) => {
+    setActiveBlogId(id);
     const element = sectionRefs.current.get(id);
     if (element) {
       const y = element.getBoundingClientRect().top + window.scrollY - 96;
@@ -53,7 +75,7 @@ const BlogSection: React.FC = () => {
     <section className="pb-20 bg-surface-stone text-ink">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col lg:flex-row gap-8 items-start">
         {/* Sidebar Navigation (stacked until lg:) */}
-        <aside className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24">
+        <aside data-reveal-ignore className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24">
           <div className="bg-surface-card rounded-xl shadow-sm border border-border-subtle overflow-hidden">
             <div className="px-5 py-4 border-b border-border-subtle bg-surface-paper">
               <p className="font-bebas text-xl text-primary1 tracking-wide">Story List</p>
@@ -117,10 +139,10 @@ const BlogSection: React.FC = () => {
                       : ""
                   }`}
                 >
-                  <h3 className="text-2xl font-bold text-primary1 mb-6">{blog.title}</h3>
+                  <h3 data-reveal="left" className="text-2xl font-bold text-primary1 mb-6">{blog.title}</h3>
 
                   {blog.images && blog.images.length > 0 && (
-                    <div className="mb-8">
+                    <div data-reveal="zoom" className="mb-8">
                       <ImageCarousel imagesUrl={blog.images} title={blog.title} />
                     </div>
                   )}
@@ -128,7 +150,7 @@ const BlogSection: React.FC = () => {
                   <MarkdownContent content={blog.body} />
 
                   {blog.links && blog.links.length > 0 && (
-                    <div className="mt-8 bg-surface-paper rounded-lg p-4 border border-border-subtle">
+                    <div data-reveal="up" className="mt-8 bg-surface-paper rounded-lg p-4 border border-border-subtle">
                       <h4 className="font-bebas text-lg text-ink-strong tracking-wide mb-3">
                         Related Links
                       </h4>

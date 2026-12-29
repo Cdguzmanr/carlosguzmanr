@@ -20,7 +20,10 @@ const HoverLink: React.FC<HoverLinkProps> = ({
       {...rest}
     >
       {name}
-      <span className="w-0 group-hover:w-full transition-all duration-300 border-b-2 bg-neutral1 block"></span>
+      <span
+        aria-hidden="true"
+        className="block h-0.5 w-full bg-current origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-300"
+      />
     </Link>
   );
 };

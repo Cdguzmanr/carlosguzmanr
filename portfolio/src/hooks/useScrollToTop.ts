@@ -1,17 +1,12 @@
-import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useCallback } from 'react';
 
 /**
- * Custom hook to force the window to scroll to the top 
- * whenever the route changes (when navigating between pages).
+ * Returns a stable callback that scrolls the window to the top.
+ * Trigger from AnimatePresence `onExitComplete` so scroll position
+ * resets only after the outgoing route finishes its exit transition.
  */
 export const useScrollToTop = () => {
-  const { pathname } = useLocation();
-
-  useEffect(() => {
-    // Scroll to the top of the window whenever the 'pathname' changes
-    window.scrollTo(0, 0);
-
-    // Dependency array: runs every time the route path changes
-  }, [pathname]);
+  return useCallback(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, []);
 };

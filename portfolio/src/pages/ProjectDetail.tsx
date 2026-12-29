@@ -95,7 +95,7 @@ const ProjectDetail: React.FC = () => {
           </header>
 
           {/* Media */}
-          <div className="p-5 sm:p-8 md:p-10 bg-surface-paper space-y-8 border-b border-border-subtle">
+          <div data-reveal="zoom" className="p-5 sm:p-8 md:p-10 bg-surface-card space-y-8 border-b border-border-subtle">
             <ImageCarousel imagesUrl={project.images} title={project.title} />
 
             {project.video && (
@@ -108,7 +108,7 @@ const ProjectDetail: React.FC = () => {
             <MarkdownContent content={project.description} />
 
             {project.links && project.links.length > 0 && (
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center mt-10 pt-8 border-t border-border-subtle">
+              <div data-reveal="up" className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center mt-10 pt-8 border-t border-border-subtle">
                 {project.links.map((link, index) => {
                   const config = getLinkConfig(link);
 

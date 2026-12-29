@@ -251,13 +251,146 @@ p button:hover {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Temporary Legacy Hooks (removed in Phases 3-4)                             */
+/* Subtle Architectural Textures & Ambient Float                              */
 /* -------------------------------------------------------------------------- */
 
-/* Kept without glare animation until Skills.tsx switches to bg-primary1 in Phase 4 */
+.bg-hero-grid {
+  background-image:
+    radial-gradient(rgba(242, 237, 230, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.bg-paper-dots {
+  background-image:
+    radial-gradient(rgba(0, 63, 28, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(4deg);
+  }
+}
+
+@keyframes float-reverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, 12px, 0) rotate(-5deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: float-reverse 11s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-reverse {
+    animation: none;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Global Scroll-Entrance Reveal System                                       */
+/* -------------------------------------------------------------------------- */
+
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.97);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-item[data-reveal="left"] {
+  transform: translate3d(-40px, 0, 0);
+}
+
+.reveal-item[data-reveal="right"] {
+  transform: translate3d(40px, 0, 0);
+}
+
+.reveal-item[data-reveal="zoom"] {
+  transform: translate3d(0, 18px, 0) scale(0.92);
+}
+
+.reveal-item.reveal-visible {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Premium Skill Tile Shine Animation                                         */
+/* -------------------------------------------------------------------------- */
+
 .premium-card {
   background-color: var(--color-primary1);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
+
+.premium-card::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% 0;
+  width: 48%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 45%,
+    rgba(255, 255, 255, 0.08) 65%,
+    transparent 100%
+  );
+  transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  animation: skill-shine 5.5s ease-in-out infinite;
+  animation-delay: var(--shine-delay, 0s);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes skill-shine {
+  0% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+  }
+  38% {
+    transform: translate3d(340%, 0, 0) skewX(-22deg);
+  }
+  100% {
+    transform: translate3d(340%, 0, 0) skewX(-22deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .premium-card::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Temporary Legacy Hooks                                                     */
+/* -------------------------------------------------------------------------- */
 
 /* Minimal layout hooks kept until NewProjectsCarousel.tsx is replaced in Phase 3 */
 .embla {
