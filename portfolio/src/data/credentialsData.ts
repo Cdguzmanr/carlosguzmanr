@@ -220,6 +220,11 @@ export const awardItems: readonly AwardItem[] = [
     category: "National",
     description:
       "Selected as 1 of 467 semifinalists nationwide out of more than 1,600 community college applicants for a transfer scholarship offering up to $55,000 a year toward a bachelor's degree.",
+    link: {
+      label: "See 2025 Scholarship Semifinalists",
+      href: "https://www.jkcf.org/our-stories/2025-transfer-scholarship-semifinalists/#:~:text=Carlos%20Guzman%20Ramirez",
+      external: true,
+    },
   },
   {
     id: "ptk-wi-top-student",
@@ -229,6 +234,11 @@ export const awardItems: readonly AwardItem[] = [
     category: "National",
     description:
       "Top-scoring student in Wisconsin on the All-USA Academic Team competition. Recognized at the AACC Convention and PTK Catalyst 2024 for academic excellence, leadership, and community service.",
+    link: {
+      label: "See 2024 Scholarship Recipients",
+      href: "https://ptkfoundation.org/our-scholars/wisconsin#:~:text=Carlos%20Guzman%20Ramirez",
+      external: true,
+    },
   },
   {
     id: "fvtc-donors-speaker",
@@ -256,6 +266,11 @@ export const awardItems: readonly AwardItem[] = [
     category: "International",
     description:
       "Chosen from a pool of 1,100 college students based on the Spring Scholarship Application competition, supporting leadership development through academic honor programs.",
+    link: {
+      label: "See 2023 Award Recipients",
+      href: "https://ptkfoundation.org/our-scholars/wisconsin#:~:text=2023%20Winners",
+      external: true,
+    },
   },
   {
     id: "achievement-against-odds",
@@ -265,6 +280,11 @@ export const awardItems: readonly AwardItem[] = [
     category: "Honor",
     description:
       "Recognizes five FVTC students who demonstrated self-improvement and academic success despite barriers or obstacles to their education.",
+    link: {
+      label: "See LinkedIn Post",
+      href: "https://www.linkedin.com/posts/carlosd-guzman_education-community-students-activity-7058310623276781568-SOnl",
+      external: true,
+    },
   },
   {
     id: "crusa-stem-scholarship",
