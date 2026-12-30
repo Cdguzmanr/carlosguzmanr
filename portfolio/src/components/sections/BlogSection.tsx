@@ -91,7 +91,7 @@ const BlogSection: React.FC = () => {
                         type="button"
                         onClick={() => scrollToBlog(blog.id)}
                         aria-current={isActive ? "true" : undefined}
-                        className={`w-full text-left px-5 py-3 transition-colors duration-200 flex items-center gap-3 text-sm font-medium border-l-4 cursor-pointer ${
+                        className={`w-full text-left px-5 py-3 transition-colors duration-200 flex items-center gap-3 text-sm font-medium border-l-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-inset ${
                           isActive
                             ? "bg-primary1-soft text-primary1 border-primary1"
                             : "text-ink border-transparent hover:bg-primary1-soft/40 hover:text-primary1"
@@ -161,7 +161,7 @@ const BlogSection: React.FC = () => {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-4 p-3 bg-surface-card rounded-md border border-border-subtle hover:border-primary2 hover:shadow-sm transition-all group"
+                            className="flex items-center gap-4 p-3 bg-surface-card rounded-md border border-border-subtle hover:border-primary2 hover:shadow-sm transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
                           >
                             {link.image && (
                               <img

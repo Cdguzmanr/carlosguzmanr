@@ -178,7 +178,7 @@ const FeaturedProjectsCarousel: React.FC<FeaturedProjectsCarouselProps> = ({
             aria-live="polite"
           >
             <span className="text-primary1">{formattedCurrent}</span>
-            <span className="mx-1 text-border-strong">/</span>
+            <span className="mx-1 text-ink-muted" aria-hidden="true">/</span>
             {formattedTotal}
           </span>
         </div>

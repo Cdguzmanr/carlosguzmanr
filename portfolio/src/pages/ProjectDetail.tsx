@@ -53,7 +53,7 @@ const getLinkConfig = (link: ProjectLink) => {
       return {
         icon: <FaExternalLinkAlt size={16} aria-hidden="true" />,
         text: link.label || "Open Link",
-        style: "bg-primary2-dark text-ink-on-dark hover:bg-primary2",
+        style: "bg-primary2-dark text-ink-on-dark hover:bg-primary2-deep",
       };
   }
 };
@@ -85,7 +85,7 @@ const ProjectDetail: React.FC = () => {
           </p>
           <Link
             to="/projects"
-            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary1 text-ink-on-dark font-semibold hover:bg-primary1-deep transition-colors"
+            className="inline-flex items-center justify-center px-6 py-3 rounded-lg bg-primary1 text-ink-on-dark font-semibold hover:bg-primary1-deep transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-offset-2"
           >
             &larr; Back to Projects
           </Link>
@@ -99,7 +99,7 @@ const ProjectDetail: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-ink hover:text-primary2-dark mb-5 font-medium transition-colors"
+          className="inline-flex items-center gap-1.5 text-ink hover:text-primary2-dark mb-5 font-medium transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
         >
           &larr; Back to Projects
         </Link>
@@ -210,7 +210,7 @@ const ProjectDetail: React.FC = () => {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`w-full sm:w-auto sm:min-w-[200px] flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg transition-colors shadow-sm font-medium ${config.style}`}
+                      className={`w-full sm:w-auto sm:min-w-[200px] flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg transition-colors shadow-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-offset-2 ${config.style}`}
                     >
                       {config.icon}
                       <span>{config.text}</span>

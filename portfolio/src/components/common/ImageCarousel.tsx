@@ -26,10 +26,27 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
   const { selectedIndex, scrollSnaps, scrollPrev, scrollNext, scrollTo } =
     useEmblaControls(emblaApi);
 
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      scrollPrev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollNext();
+    }
+  };
+
   if (!imagesUrl || imagesUrl.length === 0) return null;
 
   return (
-    <div className="relative w-full mx-auto group">
+    <div
+      className="relative w-full mx-auto group"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={title}
+      onKeyDown={handleKeyDown}
+    >
       <div
         className="overflow-hidden rounded-xl shadow-md border border-border-subtle bg-surface-card"
         ref={emblaRef}
@@ -76,20 +93,24 @@ const ImageCarousel: React.FC<ImageCarouselProps> = ({
             role="tablist"
             aria-label="Slide pagination"
           >
-            {scrollSnaps.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => scrollTo(index)}
-                aria-label={`Go to slide ${index + 1}`}
-                aria-current={index === selectedIndex ? "true" : undefined}
-                className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 ${
-                  index === selectedIndex
-                    ? "bg-surface-card w-6"
-                    : "bg-surface-card/60 hover:bg-surface-card w-2.5"
-                }`}
-              />
-            ))}
+            {scrollSnaps.map((_, index) => {
+              const isActive = index === selectedIndex;
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => scrollTo(index)}
+                  aria-label={`Go to slide ${index + 1}`}
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 ${
+                    isActive
+                      ? "bg-surface-card w-6"
+                      : "bg-surface-card/60 hover:bg-surface-card w-2.5"
+                  }`}
+                />
+              );
+            })}
           </div>
         </>
       )}

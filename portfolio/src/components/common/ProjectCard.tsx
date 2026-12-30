@@ -73,7 +73,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
         <motion.div style={{ x: thumbX, y: thumbY }} className="mx-4 -mt-6">
           <Link
             to={`/project/${slug}`}
-            className="relative block overflow-hidden rounded-xl shadow-lg group cursor-pointer bg-surface-card"
+            className="relative block overflow-hidden rounded-xl shadow-lg group cursor-pointer bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-offset-2"
           >
             <MediaFrame
               src={project.images[0]}
@@ -117,7 +117,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
                   event.stopPropagation();
                   handleFilterCategory(category);
                 }}
-                className="bg-surface-sand text-ink text-[11px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 hover:bg-primary2 hover:text-ink-on-dark transition-colors duration-200 cursor-pointer"
+                className="bg-surface-sand text-ink text-[11px] font-semibold uppercase tracking-wider rounded-full px-2.5 py-1 hover:bg-primary2-dark hover:text-ink-on-dark transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
               >
                 {category}
               </button>
@@ -149,7 +149,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
               rel="noopener noreferrer"
               aria-label={gameLink.label || `Play ${project.title}`}
               title={gameLink.label || "Play Game"}
-              className="shrink-0 rounded-full p-2.5 bg-primary2 text-ink-on-dark shadow-sm hover:scale-105 hover:bg-accent1 transition-[transform,background-color] duration-200"
+              className="shrink-0 rounded-full p-2.5 bg-primary2-dark text-ink-on-dark shadow-sm hover:scale-105 hover:bg-accent1 transition-[transform,background-color] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-offset-2"
             >
               <IoGameController size={20} aria-hidden="true" />
             </a>

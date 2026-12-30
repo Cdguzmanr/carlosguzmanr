@@ -10,9 +10,9 @@ const AboutIntro: React.FC = () => {
           
           {/* Header */}
           <div className="bg-primary1/5 border-b border-neutral-100 py-6">
-            <h2 className="text-3xl md:text-4xl font-bebas text-center text-primary1 tracking-wide">
+            <h1 className="text-3xl md:text-4xl font-bebas text-center text-primary1 tracking-wide">
               About Me
-            </h2>
+            </h1>
           </div>
 
           {/* Content */}

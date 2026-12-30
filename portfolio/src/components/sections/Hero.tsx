@@ -95,7 +95,7 @@ const Hero = () => {
         >
           <span className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary2-light mb-4 px-3 py-1 rounded-full bg-ink-on-dark/5 border border-primary2-light/30 backdrop-blur-xs">
             <span className="w-1.5 h-1.5 rounded-full bg-primary2-light animate-pulse" aria-hidden="true" />
-            Green Bay, WI &bull; Costa Rica
+            Green Bay, WI
           </span>
 
           <h1 className="text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[0.92] tracking-wide mb-3">
@@ -142,7 +142,7 @@ const Hero = () => {
               <button
                 type="button"
                 onClick={() => handleFilterCategory("DevOps")}
-                className="underline decoration-primary2-light hover:text-primary2-light transition-colors cursor-pointer"
+                className="underline decoration-primary2-light hover:text-primary2-light transition-colors cursor-pointer rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light"
               >
                 Azure DevOps
               </button>
@@ -150,7 +150,7 @@ const Hero = () => {
               <button
                 type="button"
                 onClick={() => handleFilterCategory(".Net")}
-                className="underline decoration-primary2-light hover:text-primary2-light transition-colors cursor-pointer"
+                className="underline decoration-primary2-light hover:text-primary2-light transition-colors cursor-pointer rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light"
               >
                 .NET
               </button>
@@ -158,7 +158,7 @@ const Hero = () => {
               <button
                 type="button"
                 onClick={() => handleFilterCategory("SQL")}
-                className="underline decoration-primary2-light hover:text-primary2-light transition-colors cursor-pointer"
+                className="underline decoration-primary2-light hover:text-primary2-light transition-colors cursor-pointer rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light"
               >
                 SQL Server
               </button>
@@ -172,7 +172,7 @@ const Hero = () => {
               href={Resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="group font-bebas text-xl tracking-wider text-ink-on-dark hover:text-primary2-light transition-colors"
+              className="group font-bebas text-xl tracking-wider text-ink-on-dark hover:text-primary2-light transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light"
             >
               DOWNLOAD RESUME
               <span
@@ -189,7 +189,7 @@ const Hero = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.label}
-                  className="hover:text-primary2-light hover:scale-110 transition-transform duration-200"
+                  className="hover:text-primary2-light hover:scale-110 transition-transform duration-200 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light"
                 >
                   {socialIconMap[social.id]}
                 </a>

@@ -15,7 +15,7 @@ const HoverLink: React.FC<HoverLinkProps> = ({
   return (
     <Link
       target={target}
-      className={`group ${className}`}
+      className={`group rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light ${className}`}
       rel="noopener noreferrer"
       {...rest}
     >

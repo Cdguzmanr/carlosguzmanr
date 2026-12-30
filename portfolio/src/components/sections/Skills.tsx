@@ -73,7 +73,7 @@ const SkillGroup: React.FC<SkillGroupProps> = ({ group, groupIndex, filter }) =>
               }}
               style={shineStyle}
               className={`inline-flex flex-col items-center justify-center gap-1.5 min-w-[78px] sm:min-w-[84px] px-3.5 py-2.5 rounded-lg shadow-sm hover:shadow-lg ${
-                isProfessional ? "premium-card bg-primary1" : "bg-primary2"
+                isProfessional ? "premium-card bg-primary1" : "bg-primary2-dark"
               }`}
             >
               <div aria-hidden="true" className="text-2xl sm:text-[1.85rem] relative z-10">
@@ -166,7 +166,7 @@ const Skills = () => {
           >
             <span
               aria-hidden="true"
-              className="w-4 h-4 bg-primary2 inline-block rounded-sm shadow-xs"
+              className="w-4 h-4 bg-primary2-dark inline-block rounded-sm shadow-xs"
             />
             <span className="text-sm text-ink-strong font-medium">
               Educational Experience
@@ -177,7 +177,7 @@ const Skills = () => {
             <button
               type="button"
               onClick={() => setFilter("all")}
-              className="text-xs font-semibold uppercase tracking-wider text-primary2-dark underline underline-offset-4 hover:text-primary1 cursor-pointer px-1"
+              className="text-xs font-semibold uppercase tracking-wider text-primary2-dark underline underline-offset-4 hover:text-primary1 cursor-pointer px-1 rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
             >
               Show all
             </button>

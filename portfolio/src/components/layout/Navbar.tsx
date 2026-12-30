@@ -129,11 +129,14 @@ const Navbar = () => {
       {/* Mobile Overlay (sibling outside <header> so backdrop-blur cannot trap position: fixed) */}
       <div
         id="mobile-navigation-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
         aria-hidden={!isOpen}
         className={`fixed inset-0 pt-16 bg-linear-to-b from-primary1 to-night z-40 flex flex-col justify-center items-center transition-all duration-300 ease-in-out md:hidden ${isOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
           }`}
       >
-        <div className="flex flex-col items-center gap-8 mb-12">
+        <nav aria-label="Mobile navigation links" className="flex flex-col items-center gap-8 mb-12">
           {navItems.map((item) => {
             const isActive = location.pathname === item.href;
             return (
@@ -143,7 +146,7 @@ const Navbar = () => {
                 onClick={closeMenu}
                 tabIndex={isOpen ? 0 : -1}
                 aria-current={isActive ? "page" : undefined}
-                className={`font-bebas text-5xl tracking-wider transition-colors ${isActive
+                className={`font-bebas text-5xl tracking-wider transition-colors rounded-sm px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 ${isActive
                     ? "text-primary2-light"
                     : "text-ink-on-dark hover:text-primary2-light"
                   }`}
@@ -152,7 +155,7 @@ const Navbar = () => {
               </Link>
             );
           })}
-        </div>
+        </nav>
 
         <div className="absolute bottom-10 flex flex-col items-center gap-6 w-full px-6">
           <a
@@ -160,7 +163,7 @@ const Navbar = () => {
             target="_blank"
             rel="noopener noreferrer"
             tabIndex={isOpen ? 0 : -1}
-            className="group font-bebas text-2xl text-ink-on-dark tracking-widest"
+            className="group font-bebas text-2xl text-ink-on-dark tracking-widest rounded-sm px-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
           >
             DOWNLOAD RESUME
             <span
@@ -178,7 +181,7 @@ const Navbar = () => {
                 rel="noopener noreferrer"
                 aria-label={social.label}
                 tabIndex={isOpen ? 0 : -1}
-                className="hover:text-primary2-light hover:scale-110 transition-all"
+                className="hover:text-primary2-light hover:scale-110 transition-all rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
               >
                 {socialIconMap[social.id]}
               </a>

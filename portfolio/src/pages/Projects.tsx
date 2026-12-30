@@ -217,7 +217,7 @@ const ProjectsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleClearFilters}
-                  className="text-primary2-dark font-semibold underline underline-offset-4 hover:text-primary1 cursor-pointer"
+                  className="text-primary2-dark font-semibold underline underline-offset-4 hover:text-primary1 cursor-pointer rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
                 >
                   Clear all filters
                 </button>

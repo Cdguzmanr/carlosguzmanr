@@ -60,7 +60,7 @@ const Footer = () => {
   return (
     <footer
       id="footer"
-      className="bg-linear-to-b from-primary2 to-primary2-dark py-10 md:py-12 text-ink-on-dark font-caviardreams"
+      className="bg-linear-to-b from-primary2-dark to-primary2-deep py-10 md:py-12 text-ink-on-dark font-caviardreams"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
@@ -145,7 +145,7 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} All Rights Reserved by{" "}
             <Link
               to="/"
-              className="font-semibold text-ink-on-dark underline decoration-ink-on-dark/50 underline-offset-4 hover:decoration-ink-on-dark transition-colors"
+              className="font-semibold text-ink-on-dark underline decoration-ink-on-dark/50 underline-offset-4 hover:decoration-ink-on-dark transition-colors rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink-on-dark"
             >
               Carlos Guzman
             </Link>
