@@ -8,7 +8,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    host: true,
+  },
   build: {
-    outDir: 'dist',  
+    outDir: 'dist',
   },
 })

@@ -16,7 +16,7 @@ const RoundLink: React.FC<RoundLinkProps> = ({
     <Link
       target={target}
       rel="noopener noreferrer"
-      className={`font-bebas text-xl text-primary1 hover:bg-primary1 hover:text-neutral2 transition-all duration-300 rounded-full border-solid border-3 p-2 border-primary1 text-center ${className}`}
+      className={`font-bebas text-xl text-primary1 hover:bg-primary1 hover:text-neutral2 transition-all duration-300 rounded-full border-solid border-3 p-2 border-primary1 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-offset-2 ${className}`}
       {...rest}
     >
       {name}

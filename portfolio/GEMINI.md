@@ -16,6 +16,7 @@
 
 ## UI/UX & CSS Architecture
 - **Preserve brand identity:** Keep the existing core color palette, typography choices, and visual personality. Refine and elevate them—do not replace them with generic templates.
+- **Typography roles:** Use `font-sans` (`Plus Jakarta Sans` + system sans fallback) as the default for all body copy, UI chrome, cards, navigation, and `.markdown` content, with `font-bebas` (`Bebas Neue`) for display headings/section titles. Reserve `font-caviardreams` (`Caviar Dreams`) strictly for short Hero/editorial accents.
 - **Aesthetic north star (Google Visitor Experience style):**
   - Thoughtful editorial hierarchy with generous whitespace and intentional pairing of headings, body copy, and visuals.
   - Smooth tonal section transitions where background surfaces flow naturally into the next section rather than using harsh, disconnected dividers.

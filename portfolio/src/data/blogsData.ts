@@ -2,11 +2,11 @@
 import type { Blog } from '../types/IBlog'; // Import the interface
 
 // Import images
-import NoImage from '../assets/images/noImage.jpg';
-import InfoIBLogo from '../assets/images/blog/InfoIBLogo.png';
-import InfoIBArticle from '../assets/images/blog/InfoIBArticle.png';
-import IBLogo from '../assets/images/blog/IB-Logo.jpg';
-import BIPalmares from '../assets/images/blog/InfoIBLogo.png';
+import NoImage from '../assets/images/noImage.webp';
+import InfoIBLogo from '../assets/images/blog/InfoIBLogo.webp';
+import InfoIBArticle from '../assets/images/blog/InfoIBArticle.webp';
+import IBLogo from '../assets/images/blog/IB-Logo.webp';
+import BIPalmares from '../assets/images/blog/BIPalmares.webp';
 
 
 export const blogsData: Blog[] = [

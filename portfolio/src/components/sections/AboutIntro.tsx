@@ -10,9 +10,9 @@ const AboutIntro: React.FC = () => {
           
           {/* Header */}
           <div className="bg-primary1/5 border-b border-neutral-100 py-6">
-            <h2 className="text-3xl md:text-4xl font-bebas text-center text-primary1 tracking-wide">
+            <h1 className="text-3xl md:text-4xl font-bebas text-center text-primary1 tracking-wide">
               About Me
-            </h2>
+            </h1>
           </div>
 
           {/* Content */}
@@ -23,14 +23,14 @@ const AboutIntro: React.FC = () => {
                 <strong>Hello World!</strong> 👋🏻
               </h3>
 
-              <div className="text-base md:text-lg leading-relaxed text-text1 space-y-6">
+              <div data-reveal-group className="text-base md:text-lg leading-relaxed text-text1 space-y-6">
                 <p>
                   If you've made it here, chances are you're curious to know a little more about me. 
                   I'd like to think that's a good thing… so, welcome!
                 </p>
 
                 {/* Quote Block */}
-                <div className="bg-neutral2/50 border-l-4 border-primary2 p-6 rounded-r-lg my-8">
+                <div data-reveal="left" className="bg-neutral2/50 border-l-4 border-primary2 p-6 rounded-r-lg my-8">
                   <p className="text-xl italic font-serif text-text2 mb-2">
                     "You have to know the past to understand the present."
                   </p>

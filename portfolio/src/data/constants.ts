@@ -1,11 +1,33 @@
-export const navItems = [
-    {label: "Home", href: "/"},
-    {label: "Projects", href: "/projects"},
-    {label: "About", href: "/about"},
-    // {label: "Contact", href: "/contact"},
+export interface NavItem {
+  label: string;
+  href: string;
+}
+
+export interface SocialLink {
+  id: "linkedin" | "github";
+  label: string;
+  href: string;
+}
+
+export const navItems: readonly NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "Projects", href: "/projects" },
+  { label: "About", href: "/about" },
 ];
 
-export const Resume = "/src/assets/files/Carlos Guzman - Software Engineer 2026.pdf";
+export const socialLinks: readonly SocialLink[] = [
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/carlosd-guzman/",
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/Cdguzmanr",
+  },
+];
 
-export const Email = "cguzmanr17@gmail.com"
-// export const Email = "contact@carlosguzmanr.com"
+export const Resume = "/resume/Carlos Guzman - Software Developer.pdf";
+
+export const Email = "cguzmanr17@gmail.com";

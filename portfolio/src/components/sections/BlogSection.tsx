@@ -1,125 +1,159 @@
-import React, { useRef, useState, useEffect } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import remarkBreaks from "remark-breaks";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FaBookReader } from "react-icons/fa";
 import { blogsData } from "../../data/blogsData";
-import ImageCarousel from "../common/ImageCarousel"; // Uncomment when you migrate your carousel
+import ImageCarousel from "../common/ImageCarousel";
+import MarkdownContent from "../ui/MarkdownContent";
+
+const getHostname = (rawUrl: string): string => {
+  try {
+    return new URL(rawUrl).hostname.replace(/^www\./, "");
+  } catch {
+    return rawUrl;
+  }
+};
 
 const BlogSection: React.FC = () => {
-  const visibleBlogs = blogsData.filter((blog) => blog.display);
-  const [activeBlogId, setActiveBlogId] = useState<number>(visibleBlogs[0]?.id || 0);
+  const visibleBlogs = useMemo(
+    () => blogsData.filter((blog) => blog.display),
+    []
+  );
+  const [activeBlogId, setActiveBlogId] = useState<number>(visibleBlogs[0]?.id ?? 0);
 
-  // We use a Map to store refs to multiple blog sections
-  const sectionRefs = useRef<Map<number, HTMLDivElement>>(new Map());
+  const sectionRefs = useRef<Map<number, HTMLElement>>(new Map());
 
-  // --- Scroll Spy Logic (Highlight sidebar on scroll) ---
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 150; // Offset for sticky navbar
+    if (visibleBlogs.length === 0) return;
 
-      // Find the current section
-      for (const blog of visibleBlogs) {
-        const element = sectionRefs.current.get(blog.id);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveBlogId(blog.id);
-            break;
+    const elementToId = new Map<Element, number>();
+    const intersectingIds = new Set<number>();
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const id = elementToId.get(entry.target);
+          if (id === undefined) continue;
+
+          if (entry.isIntersecting) {
+            intersectingIds.add(id);
+          } else {
+            intersectingIds.delete(id);
           }
         }
-      }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+        const firstVisible = visibleBlogs.find((blog) => intersectingIds.has(blog.id));
+        if (firstVisible) {
+          setActiveBlogId(firstVisible.id);
+        }
+      },
+      {
+        rootMargin: "-96px 0px -55% 0px",
+        threshold: 0,
+      }
+    );
+
+    visibleBlogs.forEach((blog) => {
+      const element = sectionRefs.current.get(blog.id);
+      if (element) {
+        elementToId.set(element, blog.id);
+        observer.observe(element);
+      }
+    });
+
+    return () => observer.disconnect();
   }, [visibleBlogs]);
 
-
-  // --- Smooth Scroll Handler ---
   const scrollToBlog = (id: number) => {
+    setActiveBlogId(id);
     const element = sectionRefs.current.get(id);
     if (element) {
-      // 80px offset for the fixed Navbar
-      const y = element.getBoundingClientRect().top + window.scrollY - 100;
+      const y = element.getBoundingClientRect().top + window.scrollY - 96;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
 
   return (
-    <div className="pb-24 bg-neutral2 text-text1">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 md:flex md:flex-row gap-8">
-        
-        {/* --- LEFT SIDEBAR (Sticky Navigation) --- */}
-        <aside className="w-full md:w-1/4 mb-8 md:mb-0">
-          <div className="bg-white rounded-xl shadow-sm border border-neutral-200 md:sticky md:top-24 overflow-hidden">
-            <div className="px-5 py-4 border-b border-neutral-100 bg-gray-50">
+    <section className="pb-20 bg-surface-stone text-ink">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 flex flex-col lg:flex-row gap-8 items-start">
+        {/* Sidebar Navigation (stacked until lg:) */}
+        <aside data-reveal-ignore className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24">
+          <div className="bg-surface-card rounded-xl shadow-sm border border-border-subtle overflow-hidden">
+            <div className="px-5 py-4 border-b border-border-subtle bg-primary1/5">
               <p className="font-bebas text-xl text-primary1 tracking-wide">Story List</p>
             </div>
-            
-            <nav className="max-h-[60vh] overflow-y-auto custom-scrollbar">
+
+            <nav aria-label="Story list" className="max-h-[60vh] overflow-y-auto">
               <ul>
-                {visibleBlogs.map((blog) => (
-                  <li key={blog.id}>
-                    <button
-                      onClick={() => scrollToBlog(blog.id)}
-                      className={`w-full text-left px-5 py-3 transition-all duration-200 flex items-center gap-3 text-sm font-medium border-l-4
-                        ${activeBlogId === blog.id 
-                          ? "bg-primary1/10 text-primary1 border-primary1" 
-                          : "text-text2 border-transparent hover:bg-gray-50 hover:text-primary1"
+                {visibleBlogs.map((blog) => {
+                  const isActive = activeBlogId === blog.id;
+                  return (
+                    <li key={blog.id}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToBlog(blog.id)}
+                        aria-current={isActive ? "true" : undefined}
+                        className={`w-full text-left px-5 py-3 transition-colors duration-200 flex items-center gap-3 text-sm font-medium border-l-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2 focus-visible:ring-inset ${
+                          isActive
+                            ? "bg-primary1-soft text-primary1 border-primary1"
+                            : "text-ink border-transparent hover:bg-primary1-soft/40 hover:text-primary1"
                         }`}
-                    >
-                      <FaBookReader className={activeBlogId === blog.id ? "text-primary1" : "text-gray-400"} />
-                      <span className="line-clamp-1">{blog.short}</span>
-                    </button>
-                  </li>
-                ))}
+                      >
+                        <FaBookReader
+                          aria-hidden="true"
+                          className={`shrink-0 ${
+                            isActive ? "text-primary1" : "text-ink-muted"
+                          }`}
+                        />
+                        <span className="line-clamp-1">{blog.short}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </nav>
           </div>
         </aside>
 
-
-        {/* --- RIGHT CONTENT (Stories) --- */}
-        <main className="w-full md:w-3/4">
-          
-          <div className="bg-white rounded-xl shadow-sm border border-neutral-200 overflow-hidden">
-            <div className="px-6 py-4 border-b border-neutral-100 bg-gray-50">
-              <h3 className="text-xl font-bebas text-center text-primary1 tracking-wide">My Stories</h3>
+        {/* Stories Content */}
+        <div className="flex-1 min-w-0 w-full">
+          <div className="bg-surface-card rounded-xl shadow-sm border border-border-subtle overflow-hidden">
+            <div className="px-5 sm:px-6 py-4 border-b border-border-subtle bg-primary1/5">
+              <h2 className="text-2xl font-bebas text-center text-primary1 tracking-wide">
+                My Stories
+              </h2>
             </div>
-            
-            <div className="p-6 md:p-8 space-y-12">
+
+            <div className="p-5 sm:p-8 space-y-12">
               {visibleBlogs.map((blog, index) => (
                 <article
                   key={blog.id}
                   ref={(el) => {
-                    if (el) sectionRefs.current.set(blog.id, el as HTMLDivElement);
+                    if (el) {
+                      sectionRefs.current.set(blog.id, el);
+                    } else {
+                      sectionRefs.current.delete(blog.id);
+                    }
                   }}
-                  className={`scroll-mt-32 ${index !== visibleBlogs.length - 1 ? 'border-b border-neutral-100 pb-12' : ''}`}
+                  className={`scroll-mt-28 ${
+                    index !== visibleBlogs.length - 1
+                      ? "border-b border-border-subtle pb-12"
+                      : ""
+                  }`}
                 >
-                  <h3 className="text-2xl font-bold text-primary1 mb-6">
-                    {blog.title}
-                  </h3>
+                  <h3 data-reveal="left" className="text-2xl font-bold text-primary1 mb-6">{blog.title}</h3>
 
-                  {/* Image Carousel Placeholder */}
                   {blog.images && blog.images.length > 0 && (
-                    <div className="mb-8 rounded-lg overflow-hidden shadow-md">
-                       <ImageCarousel imagesUrl={blog.images} /> 
-                       {/* <img src={blog.images[0]} alt={blog.title} className="w-full object-cover" /> */}
+                    <div data-reveal="zoom" className="mb-8">
+                      <ImageCarousel imagesUrl={blog.images} title={blog.title} />
                     </div>
                   )}
 
-                  {/* Markdown Content */}
-                  <div className="markdown prose prose-lg max-w-none text-text1 prose-headings:font-bebas prose-headings:text-primary1 prose-a:text-primary2 prose-strong:text-primary1">
-                    <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>
-                      {blog.body}
-                    </ReactMarkdown>
-                  </div>
+                  <MarkdownContent content={blog.body} />
 
-                  {/* Related Links */}
                   {blog.links && blog.links.length > 0 && (
-                    <div className="mt-8 bg-neutral2/30 rounded-lg p-4">
-                      <h4 className="font-bebas text-lg text-text1 mb-3">Related Links</h4>
+                    <div data-reveal="up" className="mt-8 bg-surface-stone/35 rounded-lg p-4 border border-border-subtle">
+                      <h4 className="font-bebas text-lg text-ink-strong tracking-wide mb-3">
+                        Related Links
+                      </h4>
                       <div className="grid gap-3">
                         {blog.links.map((link, idx) => (
                           <a
@@ -127,21 +161,22 @@ const BlogSection: React.FC = () => {
                             href={link.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-4 p-3 bg-white rounded-md border border-neutral-200 hover:border-primary2 hover:shadow-md transition-all group"
+                            className="flex items-center gap-4 p-3 bg-surface-card rounded-md border border-border-subtle hover:border-primary2 hover:shadow-sm transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2"
                           >
                             {link.image && (
                               <img
                                 src={link.image}
                                 alt={link.title}
-                                className="w-16 h-12 object-contain rounded border border-neutral-100"
+                                loading="lazy"
+                                className="w-16 h-12 shrink-0 object-contain rounded border border-border-subtle bg-surface-card"
                               />
                             )}
-                            <div>
-                              <p className="font-bold text-sm text-primary1 group-hover:text-primary2 transition-colors">
+                            <div className="min-w-0">
+                              <p className="font-bold text-sm text-primary1 group-hover:text-primary2-dark transition-colors wrap-break-word">
                                 {link.title}
                               </p>
-                              <p className="text-xs text-gray-500">
-                                {new URL(link.url).hostname.replace(/^www\./, '')}
+                              <p className="text-xs text-ink-muted truncate">
+                                {getHostname(link.url)}
                               </p>
                             </div>
                           </a>
@@ -154,13 +189,13 @@ const BlogSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="text-center mt-10 text-gray-400 text-sm italic">
-            I'm just getting started — more stories about my awards, international events, and life-changing experiences are coming soon. Stay tuned!
-          </div>
-
-        </main>
+          <p className="text-center mt-10 text-ink-muted text-sm italic">
+            I&apos;m just getting started — more stories about my awards, international events, and
+            life-changing experiences are coming soon. Stay tuned!
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -15,12 +15,15 @@ const HoverLink: React.FC<HoverLinkProps> = ({
   return (
     <Link
       target={target}
-      className={`group font-caviardreams ${className}`}
+      className={`group rounded-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary2-light ${className}`}
       rel="noopener noreferrer"
       {...rest}
     >
       {name}
-      <span className="w-0 group-hover:w-full transition-all duration-300 border-b-2 bg-neutral1 block"></span>
+      <span
+        aria-hidden="true"
+        className="block h-0.5 w-full bg-current origin-left scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100 transition-transform duration-300"
+      />
     </Link>
   );
 };
