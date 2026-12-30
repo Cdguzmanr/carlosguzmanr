@@ -47,6 +47,14 @@ export const projectsData: Project[] = [
     date: "2024-05",
     featured: true,
     title: "Uno Park",
+    role: "Unity 3D Developer",
+    timeline: "May 2024",
+    organization: "Fox Valley Technical College",
+    impactMetrics: [
+      "Self-learned Unity 3D for capstone project",
+      "Live playable WebGL build",
+      "Azure-backed multiplayer API",
+    ],
     images: [UnoHome],
     categories: ["Unity", "API", "C#", "Videogame", "3D"],
     summary: "Uno Park is a fully-featured 3D game developed using C# and Unity game engine. A re-design of the classic UNO experience.",
@@ -179,6 +187,14 @@ export const projectsData: Project[] = [
     date: "2025-05",
     featured: false,
     title: "OCEPI Contact Form",
+    role: "Software Engineer I",
+    timeline: "May 2025",
+    organization: "OCEPI / NCJTC (FVTC)",
+    impactMetrics: [
+      "Automated Microsoft Dynamics case creation",
+      "reCAPTCHA v2 & committee email workflow",
+      "Public-facing outreach form",
+    ],
     images: [OCEPIContact1],
     categories: [".Net", "API", "Dynamics", "jQuery", "DevOps", "C#", "Form", "MVC"],
     summary: "A dynamic Contact-Us form with integration to Microsoft Dynamics for Case creation and automatic email sender.",
@@ -202,6 +218,14 @@ export const projectsData: Project[] = [
     date: "2025-06",
     featured: true,
     title: "ICAC Training Meeting Times",
+    role: "Software Engineer I",
+    timeline: "June 2025",
+    organization: "ICAC Task Force (FVTC)",
+    impactMetrics: [
+      "Instant admin-to-public API sync",
+      "Multi-schedule & timezone management",
+      "Deployed across ICAC web platforms",
+    ],
     images: [ICACHome, ICACMeetingTimes],
     categories: [".Net", "API", "SQL", "jQuery", "DevOps", "C#", "MVC"],
     summary: "New feature to allow Admins to add and modify Meeting times for Training Instances in all ICAC web platforms",
@@ -227,15 +251,18 @@ export const projectsData: Project[] = [
     date: "2025-06",
     featured: true,
     title: "NCJTC Performance Update",
+    role: "Lead Software Engineer",
+    timeline: "June 2025",
+    organization: "NCJTC (FVTC)",
+    impactMetrics: [
+      "Cut data load time by more than half",
+      "Fixed ~30-second page freezes",
+      "Switched to async loading & skeletons",
+    ],
     images: [NCJTCHome, NCJTCPayments01, NCJTCPayments02],
     categories: [".Net", "API", "jQuery", "DevOps", "C#", "SQL", "MVC"],
-    summary: "A major refactoring and optimization project to improve the loading speed and usability of NCJTC's payments page, reducing load times in half, and implementing new features for a smoother user experience.",
-    description: `As the main software engineer at the **National Criminal Justice Training Center (NCJTC)**, I identified and resolved a critical performance issue with the organization's payments page. Previously, users had to wait up to half a minute for the page to load, often causing browsers to freeze or mark the site as *“not responding.”* This issue stemmed from synchronous JavaScript calls and inefficient controller logic that attempted to load all data (registrations, organizations, and payment requests) upfront. To address this, I **redesigned the page's backend and frontend workflows.**
-    \n\n## Main Tasks: 
-    \n- Refactored the **Payments controller** to handle large datasets asynchronously, loading the BillMyOrg modal and Payment History section in the background.
-    \n- Implemented **loading placeholder animations** to provide a smoother user experience while data loads.
-    \n- Optimized JavaScript functions and controller methods, allowing the **Payments Page to load instantly**, and cutting the **data load time by more than half**.
-    \n\nThis project transformed one of NCJTC's most important user-facing features into a fast, reliable, and user-friendly payment system. It showcased my ability to work independently on a large-scale .NET application, applying skills in performance optimization, asynchronous programming, JavaScript refactoring, and full-stack debugging.`,
+    summary: "Refactored NCJTC's payments page to load data asynchronously, fixing browser freezes and cutting load times by more than half.",
+    description: `While working at the **National Criminal Justice Training Center** (NCJTC), I ran into a frustrating issue on the organization's payments page: it took close to 30 seconds to load, and browsers would sometimes freeze or show a *"not responding"* warning.\n\nThe cause was straightforward once I dug in. The page used synchronous JavaScript calls and controller logic that tried to fetch everything upfront (registrations, organizations, and payment requests) before showing anything to the user.\n\n## What I Changed\n- Refactored the **Payments controller** so heavier sections (like the BillMyOrg modal and Payment History) load asynchronously in the background.\n- Added **loading placeholders** so users immediately see the page and know data is still on the way.\n- Cleaned up the front-end JavaScript and controller queries so the initial page renders right away and total data load time dropped by **more than half**.\n\nIt wasn't a flashy redesign, just a focused fix on a page people actually rely on. It was also a great lesson in debugging a larger legacy .NET app and thinking about perceived performance, not just backend speed.`,
     video: "https://www.youtube.com/embed/iTTFHd_OHi8?si=8AVcxJEulllfFGk6",
 
     links: [
@@ -253,38 +280,18 @@ export const projectsData: Project[] = [
     date: "2026-01",
     featured: true,
     title: "Web Portfolio",
+    role: "Designer & Full-Stack Developer",
+    timeline: "2024 – 2026 (v1 → v3)",
+    organization: "Personal Project",
+    impactMetrics: [
+      "3 major versions built from 2024 to 2026",
+      "IPv6 support via Cloudflare Pages",
+      "Moved from Next.js to Vite + React",
+    ],
     images: [Portfolio1to3, PortfolioV1, PortfolioV2, PortfolioV3],
     categories: ["React", "Typescript", "Tailwind CSS", "Node.js", "Next.js", "Vite", "Vercel", "Cloudflare", "UI/UX"],
-    summary: "My latest portfolio built with React & Vite. Features custom UI/UX design, animations, and IPv6 support via Cloudflare.",
-    description: `# The Evolution of My Portfolio
-    \nThis website is arguably the biggest project I've worked on. It represents my journey from a student learning the basics to a professional developer passionate about UI/UX. Here is the story of how it has evolved over the years.
-    \n## V1.0: The Beginning (Early 2024)
-    \nI started building the first version of my portfolio website during my final semester at **Fox Valley Tech**. As graduation approached, I knew I needed a central hub to showcase my work to potential employers.
-    \nAfter some research, I chose a modern tech stack: **React, Next.js, Typescript** and **Tailwind CSS**.
-    \nThere was just one small problem: **I didn't know how to use any of them**. They weren't part of my school curriculum, but I didn't let that stop me. I dove into documentation, watched hours of YouTube tutorials, and dug into Stack Overflow to fix every tricky error.
-    \n- **The Result:** A simple site deployed via Vercel.
-    \n- **The Win:** It wasn't perfect, but I was incredibly proud of it. It became a handy tool during job fairs, allowing me to easily walk recruiters through my resume and projects on the fly.
-    \n## V2.0: The Upgrade (Late 2024)
-    \nAfter landing a developer job and improving my skills, I felt ready to tackle "Version 2.0." The original site worked, but I had missed out on features I really wanted, like project carousels and dynamic pages, because I simply didn't have the *know-how* at the time.
-    \nFor this version, I started from scratch with a brand new GitHub repo. I focused on **React best practices**, better file management, and coding principles. I also integrated more complex libraries:
-    \n- **React-slick** for carousel components.
-    \n- **Framer-motion** for page animations.
-    \n- **Dynamic Routing** to create dedicated "Project Description" pages with personalized slugs.
-    \n- **Search & Filter** functionality to sort projects by category.
-    \nThis version was a massive leap forward. I started seeing organic traffic via Vercel analytics and received great feedback.
-    \n## V3.0: The Professional Polish & Networking Challenge (Late 2025)
-    \nBy late 2025, after nearly a year of working as a Full Stack Software Engineer, my technical skills had grown exponentially. I knew I could do better, so I started development on Portfolio 3.0.
-    \nWhile I wanted to improve the design, the *real* push for a rewrite came from a specific technical hurdle. When I transferred to **UW-Green Bay** for my Computer Science degree, I discovered my V2 portfolio **didn't work on the school's WiFi**.
-    \nAfter hours of research, headaches, and emails with the IT department, I learned a hard lesson in networking: secure networks (like those in schools and government) often enforce strict IP security requiring **IPv6 (AAAA)** certificates. My hosting provider at the time (Vercel) only supported IPv4 for my tier.
-    \n### The Solution: New Host, New Stack
-    \nI had to pivot. I found that **Cloudflare Pages** offered excellent hosting for static sites with full IPv6 support. Since I was starting a new repo to solve the hosting issue, I decided to experiment with my tech stack as well.
-    \nI switched from Next.js (a full framework) to **Vite** (a modern build tool) to experience the "other side" of the React ecosystem. I applied my new design skills, creating wireframes in Figma and choosing a professional color palette, and got to work. 
-    \n### The sprint
-    \nI was so focused in the project that I barely felt time passing. I spent long nights coding, fueled by excitement rather than caffeine (I dont drink coffee). In under two weeks, I had a brand new, optimized, and fully accessible site up and running.
-    \nThis project didn't just give me a website; it validated that I picked the right field. I genuinely love this work.
-    \n## See the Growth Yourself
-    \nI am incredibly proud of my progress, which is perfectly reflected in these different versions. I've kept the old versions live so you can explore them and see the growth with your own eyes. Find the links below.
-    `,
+    summary: "Three versions of my personal site built between 2024 and 2026—currently running on React, TypeScript, Vite, and Cloudflare Pages.",
+    description: `My portfolio has been a steady side project over the past couple of years. I kept the older versions online so everyone can actually see how my code, layout decisions, and design taste have changed as I learned more.\n\n## V1 (Early 2024)\nI built the first version during my last semester at **Fox Valley Technical College** because I needed one link to share at job fairs. I picked **React, Next.js, TypeScript, and Tailwind CSS**, none of which were taught in my classes at the time. Most of it came from reading docs, watching tutorials, and working through errors on Stack Overflow. It was simple and deployed on Vercel, and it did its job.\n\n## V2 (Late 2024)\nOnce I had some work experience, I started fresh in a new repo to clean up my project structure and add the features I didn't know how to build the first time around:\n- Carousels using **react-slick**\n- Page transitions with **Framer Motion**\n- Dynamic routes with slugs for individual project pages\n- Search and category filtering\n\n## V3 (Late 2025 – Present)\nThe push for a third rewrite actually came from a networking issue. After transferring to **UW-Green Bay**, I noticed my V2 site wouldn't load on campus Wi-Fi. After digging into it with IT, I learned that stricter networks often require **IPv6 (AAAA)** support, which my Vercel tier didn't provide for my custom domain.\n\nMoving to **Cloudflare Pages** solved that cleanly. Since I was already rebuilding, I used the chance to try **Vite** instead of Next.js, sketch layouts in Figma first, tighten up the typography and color palette, and simplify the codebase.\n\nYou can still visit all three versions using the links below.`,
     video: "",
     links: [
       {
@@ -310,10 +317,18 @@ export const projectsData: Project[] = [
     date: "2026-03",
     featured: true,
     title: "Campus Coin",
+    role: "Full-Stack & AI Engineer",
+    timeline: "March 2026 (36 hrs)",
+    organization: "HackIllinois 2026",
+    impactMetrics: [
+      "Built in 36 hours at HackIllinois",
+      "180-day student budget forecast",
+      "FastAPI + Gemini API on Modal",
+    ],
     images: [CampusCoin1, CampusCoin2, CampusCoin3, CampusCoin4, CampusCoin5],
     categories: ["Hackathon", "React", "FastAPI", "Gemini API", "Modal", "Python", "Tailwind CSS", "Vite", "UI/UX", "Typescript", "Node.js"],
-    summary: "A predictive financial engine that uses AI to project a 180-day financial runway and recommend actionable insights for college students.",
-    description: `During my first hackathon at **Hack Illinois**, my team and I built a predictive financial engine in just 36 hours. Recognizing that traditional finance apps don't work for the variable incomes of college students, we designed CampusCoin to forecast financial shortfalls caused by academic stress.\n\nTo achieve this, we built a serverless application where students can upload their course syllabi. Our 'invisible' AI backend then calculates expected drops in campus job working hours during busy weeks (like midterms) and automatically updates their **180-Day Financial Runway** without requiring a clunky chat interface.\n\n## Main Features:\n- **Predictive AI Engine** that infers work-hour reductions from uploaded documents using the Gemini API.\n- Clean, single-page dashboard built with **React and Recharts** to translate complex financial data into a simple runway graph.\n- **Actionable Insights** UI cards that provide 1-click financial solutions rather than conversational advice.\n- Serverless **Python/FastAPI** backend deployed on **Modal** for fast, scalable inference and state management.\n- Integration with the Capital One Nessie **API** for real-time bank syncing simulation.`,
+    summary: "A student budgeting tool built at HackIllinois that uses class syllabi to estimate busy weeks and project a 180-day cash runway.",
+    description: `Campus Coin was my first hackathon project, built with a friend in 36 hours at **HackIllinois**. Most budgeting apps assume you earn the same paycheck every two weeks, which doesn't fit college students working hourly campus jobs that slow down during exams.\n\nOur idea was simple: let students upload their course syllabi, estimate when busy weeks like midterms and finals will probably cut into their work hours, and update a **180-day financial runway** chart automatically, without needing to type questions into a chatbot.\n\n## How It Works\n- **Document parsing:** Uses the **Gemini API** to pull key academic dates from uploaded syllabi and estimate temporary drops in work hours.\n- **Dashboard:** A single-page **React + Recharts** interface that turns those numbers into a readable balance forecast.\n- **Actionable suggestions:** Short UI cards that suggest practical adjustments instead of generic chat replies.\n- **Backend:** A **Python / FastAPI** service deployed on **Modal** to handle processing and API requests.\n- **Banking simulation:** Connected to the **Capital One Nessie API** to simulate syncing account transactions.\n\nLike most 36-hour hackathon builds, it's a prototype rather than a finished product, but it taught me a lot about connecting a React frontend to a Python AI backend on a tight clock. More importantly, it introduced me to the wonderful world of Hackathons!`,
     video: "https://www.youtube.com/embed/kcaDnhPKhjc?si=UANKX4qFy-4fxdLs",
     links: [
       {
@@ -334,10 +349,19 @@ export const projectsData: Project[] = [
     date: "2026-04",
     featured: true,
     title: "Tale Tailor",
+    role: "Full-Stack & AI Engineer",
+    timeline: "April 2026",
+    organization: "HackPrinceton 2026",
+    impactMetrics: [
+      "Built in 36 hours at HackPrinceton",
+      "Structured JSON story branching",
+      "Saved game states & generated art",
+    ],
+    awards: ["Best Use of Enter.Pro — HackPrinceton 2026"],
     images: [TaleTailor1, TaleTailor2, TaleTailor3],
     categories: ["React", "Enter.pro", "K2 Think V2", "Gemini API", "Tailwind CSS"],
-    summary: "Award-winning interactive AI storytelling platform where player decisions dynamically shape the narrative, artwork, and inventory.",
-    description: `Built during **HackPrinceton 2026**, Tale Tailor is an interactive 'Choose Your Own Adventure' web application. Despite a major roadblock where the campus Wi-Fi blocked our primary dev environment—forcing our team to hike to public libraries and cafes to keep coding—we refused to quit and ultimately won the **'Best Use of Enter.Pro'** track.\n\nThe application casts the user as the main character. Rather than following a static plot, every choice dynamically alters the story, generates new UI illustrations, and updates a live inventory system.\n\n## Main Features:\n- **Dynamic AI Narrative:** Engineered prompts using the **K2 Think V2 API** to serve as our core reasoning engine, enforcing strict JSON outputs for narrative branches, choices, and inventory updates.\n- **Full-Stack Deployment:** Designed, built, and deployed entirely within the **Enter.pro** ecosystem, utilizing its native database to persist game states so players can resume sessions later.\n- **Adaptive UI:** A responsive frontend built with **React** and **Tailwind CSS** that automatically re-renders text, interactive choices, and AI-generated scene artwork.\n- **Logic Mapping:** Utilized **Google Gemini** to map out the initial game loop and backend architecture before moving to production.`,
+    summary: "An interactive 'Choose Your Own Adventure' game built in 36 hours at HackPrinceton where choices shape the story, artwork, and inventory.",
+    description: `Built with a GDG teammate during **HackPrinceton 2026**, Tale Tailor is a web-based *"Choose Your Own Adventure"* game. Each choice you make drives the next scene, generates matching artwork, and updates a small inventory of items you pick up along the way.\n\nOne funny hurdle we faced during the weekend is that the campus Wi-Fi blocked the Enter.Pro dev environment we were using since their domain was new to eduroam secure network. We had to spend a chunk of the hackathon working out of public libraries and coffee shops to keep going. By the end of the 36 hours, we had a playable game and ended up winning the **Best Use of Enter.Pro** track.\n\n## How We Built It\n- **Structured story logic:** Prompted the **K2 Think V2 API** to return strict JSON containing the next scene, available choices, and inventory changes so the UI could render reliably.\n- **Hosting & persistence:** Built and deployed inside **Enter.pro**, using its built-in database to save player progress between sessions.\n- **Frontend:** A responsive **React** and **Tailwind CSS** interface that updates text, buttons, and generated scene images on each turn.\n- **Planning:** Used **Google Gemini** early on to sketch out the game loop and data structure before building.`,
     video: "https://www.youtube.com/embed/OBh1zhOlvQ0?si=ST-YuCKMa01I2Xyq",
     links: [
       {
@@ -349,34 +373,22 @@ export const projectsData: Project[] = [
   }
 
 
+  // TODO: Uncomment when ready to publish GDG-UWGB project.
+  // Assign a unique `id` (do NOT collide with id: 12 Campus Coin or id: 13 Tale Tailor — use id: 14 or higher)
+  // and populate optional metadata (`role`, `timeline`, `organization`, `impactMetrics`).
   // {
-  //   id: 12,
+  //   id: 14,
   //   tier: 4,
   //   date: "2026-03",
   //   featured: true,
   //   title: "Google Developer Group",
+  //   role: "Founder, Secretary & Lead Developer",
+  //   timeline: "Late 2025 – Present",
+  //   organization: "GDG on Campus — UW-Green Bay",
   //   images: [GDGHero],
   //   categories: ["React", "Typescript", "Tailwind CSS", "Node.js", "Vite", "Cloudflare", "UI/UX"],
-  //   summary: "A custom platform for the Google Developer Group at UW-Green Bay, built with React, TypeScript, and Vite. Features advanced SVG masking, infinite scroll animations, and strict adherence to Google's Material Design guidelines.",
-  //   description: `# Building the Digital Home for GDG UW-Green Bay
-  //   \nIn late 2025, alongside an amazing team, we founded the official Google Developer Group (GDG) chapter at the University of Wisconsin-Green Bay. As the chapter's Secretary and lead developer, I recognized early on that we needed a centralized "master tool" for our community.
-  //   \nWhile Google provides an official event platform (gdg.community.dev), we needed a personalized digital presentation card to showcase our yearly roadmap, attract students to our recurring events (like our flagship Hack GB), and proudly display our sponsors.
-  //   \n## The Design Challenge: Making it "Googly"
-  //   \nBecause we are an official Google community, it was imperative that the site adhered strictly to Google's brand guidelines. However, I didn't want it to look like a boring corporate template.
-  //   \nI took heavy inspiration from the **Google Visitor Experience** website. I wanted our site to embody that same dynamic, welcoming, and modern energy. This meant implementing specific, non-standard UI elements using **React, TypeScript, Tailwind CSS, and Vite**.
-  //   \n## Engineering the Details
-  //   \nBuilding a UI that looks effortlessly clean often requires complex underlying code. Here are a few technical hurdles I tackled to bring this design to life:
-  //   \n### 1. The "Telly" Shape (SVG Masking)
-  //   \nGoogle's modern Material You design frequently uses a specific "bloated square" or convex shape (internally known as the "Telly"). Standard CSS border-radius couldn't achieve this look, so I had to create a custom **SVG mask**. This involved designing the shape in Figma, exporting it as an SVG, and then integrating it into the React components to mask images and sections dynamically.
-  //   \n### 2. High-Performance Infinite Scrolling
-  //   \nTo showcase our university and corporate sponsors, I needed a smooth, continuous stock-ticker style carousel. I utilized Embla Carousel, but faced a classic issue: the loop breaks when there isn't enough content to overflow the screen.
-  //   \nTo solve this, I implemented a dynamic cloning mechanism that duplicates the sponsor logos until the total width exceeds the viewport. This way, the carousel can loop infinitely without any jank or performance issues.
-  //   \n## Scalable Architecture
-  //   \nBeyond the visuals, I treated this as a production-level product. I structured the data layer to separate Event Types (e.g., "Resume Workshop") from Event Instances (e.g., "February 24th at the Union").
-  //   \nThis CMS-style architecture means future GDG organizers can easily add new dates for recurring events without having to duplicate descriptions or rewrite complex code.
-  //   \n## The Takeaway
-  //   \nThis project allowed me to perfectly merge my passion for UI/UX design with strict engineering practices. It stands as a testament to how far my skills have come, from struggling to deploy my first Vercel site, to architecting a scalable, highly-polished web application for a thriving university community.
-  //   `,
+  //   summary: "A custom website for the Google Developer Group chapter at UW-Green Bay, built with React, TypeScript, Vite, and Tailwind CSS.",
+  //   description: `In late 2025, a few friends and I started the official **Google Developer Group (GDG)** chapter at UW-Green Bay. Google already provides a standard event page (gdg.community.dev), so this custom site was meant to be our front door—a place to share our roadmap, highlight recurring events like **HackGB**, and thank sponsors.\n\n## Design & Details\nSince it's an official Google student chapter, I tried to stay close to Google's brand guidelines while still making the site feel approachable and fun, taking a lot of inspiration from the **Google Visitor Experience** site.\n\n- **Custom SVG masking:** Google's Material You style uses a slightly rounded, convex square ("Telly") that standard \`border-radius\` can't easily reproduce, so I drew it in Figma and exported it as an SVG mask for photos and sections.\n- **Sponsor carousel:** Built a continuous scrolling strip with Embla Carousel. To avoid gaps when there aren't enough logos to fill wide screens, the component clones the logo list until it safely exceeds the viewport width.\n- **Reusable event data:** Separated event *types* (like a recurring workshop) from individual event *instances* (date and location), so future organizers can add new dates without duplicating descriptions.\n\nIt was a fun project to balance visual polish with maintainable React code for a student org that's still growing.`,
   //   video: "",
   //   links: [
   //     {

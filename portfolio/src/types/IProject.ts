@@ -21,6 +21,11 @@ export interface Project {
     summary: string, // short text for the card version description
     description: string; // larger text to display in the focused project view
     video?: string; // embeded youtube demo video link
+    role?: string;
+    timeline?: string;
+    organization?: string;
+    impactMetrics?: string[];
+    awards?: string[];
 
     links: ProjectLink[]; // array of links with type and url
   }

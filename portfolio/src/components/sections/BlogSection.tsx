@@ -77,7 +77,7 @@ const BlogSection: React.FC = () => {
         {/* Sidebar Navigation (stacked until lg:) */}
         <aside data-reveal-ignore className="w-full lg:w-72 shrink-0 lg:sticky lg:top-24">
           <div className="bg-surface-card rounded-xl shadow-sm border border-border-subtle overflow-hidden">
-            <div className="px-5 py-4 border-b border-border-subtle bg-surface-paper">
+            <div className="px-5 py-4 border-b border-border-subtle bg-primary1/5">
               <p className="font-bebas text-xl text-primary1 tracking-wide">Story List</p>
             </div>
 
@@ -94,7 +94,7 @@ const BlogSection: React.FC = () => {
                         className={`w-full text-left px-5 py-3 transition-colors duration-200 flex items-center gap-3 text-sm font-medium border-l-4 cursor-pointer ${
                           isActive
                             ? "bg-primary1-soft text-primary1 border-primary1"
-                            : "text-ink border-transparent hover:bg-surface-paper hover:text-primary1"
+                            : "text-ink border-transparent hover:bg-primary1-soft/40 hover:text-primary1"
                         }`}
                       >
                         <FaBookReader
@@ -116,7 +116,7 @@ const BlogSection: React.FC = () => {
         {/* Stories Content */}
         <div className="flex-1 min-w-0 w-full">
           <div className="bg-surface-card rounded-xl shadow-sm border border-border-subtle overflow-hidden">
-            <div className="px-5 sm:px-6 py-4 border-b border-border-subtle bg-surface-paper">
+            <div className="px-5 sm:px-6 py-4 border-b border-border-subtle bg-primary1/5">
               <h2 className="text-2xl font-bebas text-center text-primary1 tracking-wide">
                 My Stories
               </h2>
@@ -150,7 +150,7 @@ const BlogSection: React.FC = () => {
                   <MarkdownContent content={blog.body} />
 
                   {blog.links && blog.links.length > 0 && (
-                    <div data-reveal="up" className="mt-8 bg-surface-paper rounded-lg p-4 border border-border-subtle">
+                    <div data-reveal="up" className="mt-8 bg-surface-stone/35 rounded-lg p-4 border border-border-subtle">
                       <h4 className="font-bebas text-lg text-ink-strong tracking-wide mb-3">
                         Related Links
                       </h4>

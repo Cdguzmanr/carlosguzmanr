@@ -1,45 +1,8 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { VscAzureDevops, VscAzure } from "react-icons/vsc";
-import { TbBrandCSharp } from "react-icons/tb";
-import { DiVisualstudio, DiMsqlServer } from "react-icons/di";
-import { BiLogoVisualStudio } from "react-icons/bi";
-
-import {
-  SiCplusplus,
-  SiJavascript,
-  SiPhp,
-  SiAndroidstudio,
-  SiTailwindcss,
-  SiTypescript,
-  SiDotnet,
-  SiJquery,
-} from "react-icons/si";
-import {
-  FaPython,
-  FaHtml5,
-  FaCss3Alt,
-  FaJava,
-  FaGitAlt,
-  FaGithub,
-  FaBitbucket,
-  FaNodeJs,
-  FaReact,
-  FaUnity,
-} from "react-icons/fa6";
+import { skillsData, type SkillGroupData } from "../../data/skillsData";
 
 type ExperienceFilter = "all" | "professional" | "educational";
-
-interface SkillItem {
-  name: string;
-  icon: React.ReactNode;
-  star?: boolean;
-}
-
-interface SkillGroupData {
-  category: string;
-  skills: SkillItem[];
-}
 
 interface SkillGroupProps {
   group: SkillGroupData;
@@ -114,7 +77,7 @@ const SkillGroup: React.FC<SkillGroupProps> = ({ group, groupIndex, filter }) =>
               }`}
             >
               <div aria-hidden="true" className="text-2xl sm:text-[1.85rem] relative z-10">
-                {skill.icon}
+                <skill.icon />
               </div>
               <span className="text-xs font-medium text-center whitespace-nowrap relative z-10">
                 {skill.name}
@@ -134,57 +97,10 @@ const Skills = () => {
     setFilter((prev) => (prev === target ? "all" : target));
   };
 
-  const skillsData: SkillGroupData[] = [
-    {
-      category: "Languages",
-      skills: [
-        { name: "C Sharp", icon: <TbBrandCSharp />, star: true },
-        { name: "HTML5", icon: <FaHtml5 />, star: true },
-        { name: "CSS3", icon: <FaCss3Alt />, star: true },
-        { name: "JavaScript", icon: <SiJavascript />, star: true },
-        { name: "TypeScript", icon: <SiTypescript />, star: true },
-        { name: "C++", icon: <SiCplusplus /> },
-        { name: "Java", icon: <FaJava /> },
-        { name: "Python", icon: <FaPython /> },
-        { name: "PHP", icon: <SiPhp /> },
-      ],
-    },
-    {
-      category: "Frameworks & Libraries",
-      skills: [
-        { name: ".Net Core", icon: <SiDotnet />, star: true },
-        { name: "jQuery", icon: <SiJquery />, star: true },
-        { name: "React", icon: <FaReact />, star: true },
-        { name: "Node.js", icon: <FaNodeJs /> },
-        { name: "Tailwind CSS", icon: <SiTailwindcss /> },
-        { name: "Unity", icon: <FaUnity /> },
-      ],
-    },
-    {
-      category: "Tools",
-      skills: [
-        { name: "Azure DevOps", icon: <VscAzureDevops />, star: true },
-        { name: "Git", icon: <FaGitAlt />, star: true },
-        { name: "Visual Studio", icon: <DiVisualstudio />, star: true },
-        { name: "VS Code", icon: <BiLogoVisualStudio />, star: true },
-        { name: "GitHub", icon: <FaGithub />, star: true },
-        { name: "Bitbucket", icon: <FaBitbucket /> },
-        { name: "Android Studio", icon: <SiAndroidstudio /> },
-      ],
-    },
-    {
-      category: "Platforms",
-      skills: [
-        { name: "SQL Server", icon: <DiMsqlServer />, star: true },
-        { name: "Microsoft Azure", icon: <VscAzure />, star: true },
-      ],
-    },
-  ];
-
   return (
     <section
       data-reveal-ignore
-      className="relative py-12 sm:py-16 bg-surface-canvas bg-paper-dots overflow-x-clip"
+      className="relative py-14 sm:py-18 bg-surface-stone bg-paper-dots overflow-x-clip"
       id="skills"
     >
       {/* Subtle warm ambient glow */}

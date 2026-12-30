@@ -22,7 +22,7 @@ const ProjectsSection: React.FC = () => {
       ref={sectionRef}
       id="projects"
       data-reveal-ignore
-      className="relative py-16 sm:py-20 lg:py-24 bg-surface-stone bg-paper-dots text-ink overflow-x-clip"
+      className="relative py-16 sm:py-20 lg:py-24 bg-surface-canvas bg-paper-dots text-ink overflow-x-clip"
     >
       {/* Subtle scroll-linked parallax shapes */}
       <motion.div

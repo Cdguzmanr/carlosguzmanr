@@ -28,6 +28,6 @@ export const socialLinks: readonly SocialLink[] = [
   },
 ];
 
-export const Resume = "/resume/Carlos-Guzman-Software-Engineer-2026.pdf";
+export const Resume = "/resume/Carlos Guzman - Software Developer.pdf";
 
 export const Email = "cguzmanr17@gmail.com";
